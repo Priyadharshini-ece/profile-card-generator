@@ -1,0 +1,12 @@
+# Virtual environment
+venv/
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+
+# Local environment variables
+.env
+
+# Editor configuration
+.vscode/

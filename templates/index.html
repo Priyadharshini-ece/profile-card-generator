@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="page-header">
+            <h1>User Profile Card Generator</h1>
+            <p class="page-subtitle">
+                Enter your details below to validate your profile and preview a clean profile card.
+            </p>
+        </header>
+
+        <main class="layout-grid">
+            <section class="panel form-panel" aria-labelledby="form-heading">
+                <h2 id="form-heading" class="panel-title">Profile Details</h2>
+
+                <form id="profile-form" novalidate>
+                    <div
+                        id="form-message"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="e.g., Ada Lovelace"
+                            autocomplete="name"
+                            aria-describedby="name-error"
+                        >
+                        <p class="field-error" id="name-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Short Bio</label>
+                        <textarea
+                            id="bio"
+                            name="bio"
+                            rows="4"
+                            placeholder="Write a short introduction (up to 200 characters)..."
+                            aria-describedby="bio-counter bio-error"
+                        ></textarea>
+                        <div class="field-meta">
+                            <p class="field-error" id="bio-error" role="alert"></p>
+                            <p class="char-counter" id="bio-counter" aria-live="polite">0 / 200</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image_url">Profile Image URL</label>
+                        <input
+                            type="text"
+                            id="image_url"
+                            name="image_url"
+                            placeholder="https://example.com/photo.jpg"
+                            aria-describedby="image_url-hint image_url-error"
+                        >
+                        <p class="field-hint" id="image_url-hint">Must start with https://</p>
+                        <p class="field-error" id="image_url-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn" class="btn btn-primary">
+                            Generate Profile Card
+                        </button>
+                        <button type="button" id="reset-btn" class="btn btn-secondary">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel preview-panel" aria-labelledby="preview-heading">
+                <h2 id="preview-heading" class="panel-title">Profile Card Preview</h2>
+
+                <div id="preview-container" class="preview-container">
+                    <div id="empty-state" class="empty-state">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+                                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+                                <circle cx="32" cy="24" r="9" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 48c2.5-8 8.5-12 16-12s13.5 4 16 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <p class="empty-text">Your profile card will appear here</p>
+                    </div>
+
+                    <div id="card-slot" class="card-slot" aria-live="polite"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
